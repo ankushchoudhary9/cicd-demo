@@ -1,0 +1,9 @@
+name: Hello CI 
+on: push
+jobs: 
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello from GitHub Actions"
+      - run: uname -a
+      - run: python3 --version
