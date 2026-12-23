@@ -13,7 +13,7 @@ jobs:
       - name: Build image
         run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/cicd-demo:latest -t ${{ secrets.DOCKERHUB_USERNAME }}/cicd-demo:${{ github.sha }} .
       - name: Push image
-        run: docker push --all-tags ${{ secrets.DOCKERHUB_USERNAME }}/cicd-demo     
+        run: docker push --all-tags ${{ secrets.DOCKERHUB_USERNAME }}/cicd-demo
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -26,3 +26,4 @@ jobs:
             docker pull ${{ secrets.DOCKERHUB_USERNAME }}/cicd-demo:latest
             docker rm -f app || true
             docker run -d --name app -p 8080:8080 --restart unless-stopped ${{ secrets.DOCKERHUB_USERNAME }}/cicd-demo:latest
+          EOF
